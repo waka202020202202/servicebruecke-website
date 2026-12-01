@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kundenservice-Team für kleine Unternehmen in Deutschland: Anfragen beantworten, nachfassen, Bestellungen betreuen.">
+<link rel="alternate" hreflang="en" href="index.html"><link rel="alternate" hreflang="de" href="de.html">
+<title>Servicebrücke</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#F6F5FF; --surface:#FFFFFF; --alt:#ECE9FF; --fg:#14123A; --muted:#5A5880; --line:#DAD6F5;
+  --accent:#6C4CF5; --accent-fg:#FFFFFF; --hot:#FF5C7A; --lime:#C4F54D; --ok:#12A37A;
+  --hero1:#14123A; --hero2:#3A1FA8; --hero3:#7B3FF0;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D0B26; --surface:#17143F; --alt:#110F31; --fg:#F1F0FF; --muted:#A9A6D0; --line:#2B2760;
+  --accent:#9C85FF; --accent-fg:#0D0B26; --hot:#FF7B93; --lime:#C4F54D; --ok:#3FD9A8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D0B26; --surface:#17143F; --alt:#110F31; --fg:#F1F0FF; --muted:#A9A6D0; --line:#2B2760;
+  --accent:#9C85FF; --accent-fg:#0D0B26; --hot:#FF7B93; --lime:#C4F54D; --ok:#3FD9A8; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:"Avenir Next","Segoe UI",system-ui,Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0} a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.head{max-width:680px}.head h2{margin:10px 0 14px}
+section{padding-block:clamp(48px,8vw,96px)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;padding:14px 26px;border-radius:12px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.lime{background:var(--lime);color:#14123A}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;opacity:.9}
+.full{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.heroband{background:radial-gradient(900px 500px at 85% 0%,var(--hero3),transparent 60%),linear-gradient(160deg,var(--hero1),var(--hero2));color:#F4F2FF}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:1.3rem;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--lime);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;left:6px;right:6px;bottom:8px;height:9px;border:3px solid #14123A;border-bottom:0;border-radius:9px 9px 0 0}
+nav .links{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+nav .links a.btn{opacity:1;padding:10px 18px;color:#14123A}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-block:clamp(36px,7vw,84px)}
+.hero .eyebrow{color:var(--lime)}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .lead{color:#D5D0FF;margin:22px 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:#BDB6F5;font-size:.9rem}
+.chat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:18px;backdrop-filter:blur(8px);min-width:0}
+.chat .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.78rem;color:#CFC8FF;margin-bottom:14px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;margin-bottom:10px;font-size:.95rem;line-height:1.45}
+.msg.c{background:rgba(255,255,255,.16);border-bottom-left-radius:4px}
+.msg.a{background:var(--lime);color:#14123A;margin-left:auto;border-bottom-right-radius:4px}
+.chat .tag{font-size:.72rem;color:#CFC8FF;text-align:center;margin-top:6px}
+
+/* pillars */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;min-width:0}
+.card p{color:var(--muted);margin-top:10px;font-size:.98rem}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:"Avenir Next","Segoe UI",system-ui;font-weight:800;font-size:1.2rem;margin-bottom:16px;color:#fff}
+.i1{background:linear-gradient(135deg,var(--accent),#9A6BFF)}.i2{background:linear-gradient(135deg,var(--hot),#FF9A5C)}.i3{background:linear-gradient(135deg,#12A37A,#4FD1A0)}
+
+/* stats */
+.stats{background:var(--alt)}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;gap:16px;align-items:center;min-width:0}
+.stat b{font-family:"Avenir Next","Segoe UI",system-ui;font-size:2.1rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.stat span{color:var(--muted);font-size:.92rem;line-height:1.35}
+.statnote{font-size:.82rem;color:var(--muted);margin-top:14px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
+.svc .card{display:flex;gap:18px}.svc .ico{flex:0 0 48px;margin:0}
+
+/* feature banner */
+.feature{background:linear-gradient(120deg,var(--hero2),var(--hero3));color:#fff;border-radius:24px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+.feature h2{margin:10px 0 12px}.feature p{color:#E4DFFF}.feature .eyebrow{color:var(--lime)}
+.feature ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feature li{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;font-weight:500;font-size:.95rem}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.step{border-top:3px solid var(--accent);padding-top:16px}
+.step span{font-size:.8rem;letter-spacing:.12em;color:var(--accent);font-weight:600}
+.step b{display:block;font-family:"Avenir Next","Segoe UI",system-ui;font-size:1.1rem;margin:6px 0}
+.step p{font-size:.95rem;color:var(--muted)}
+
+/* results / kpi */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.ticks li{display:flex;gap:14px}
+.ticks li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:.85rem;margin-top:2px}
+.ticks b{display:block}.ticks span{color:var(--muted);font-size:.96rem}
+.rep{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.rep div{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-bottom:1px solid var(--line);font-size:.96rem}
+.rep div:last-child{border-bottom:0}.rep b{color:var(--accent)}
+.rep .t{background:var(--alt);font-weight:600;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:70ch}
+
+/* contact */
+form{display:grid;gap:14px;background:var(--surface);border-radius:18px;padding:26px;border:1px solid var(--line)}
+label{font-size:.85rem;font-weight:600;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#note{font-size:.9rem;color:var(--muted)}
+footer{padding-block:36px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{margin-left:16px;text-decoration:none}
+
+@media(max-width:860px){
+  .hero,.two,.feature{grid-template-columns:1fr;gap:30px}
+  .grid3,.svc{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}
+}
+@media(max-width:480px){.steps,.statgrid{grid-template-columns:1fr}.svc .card{flex-direction:column}nav .links a:not(.btn){display:none}}
+.qf{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 50px -24px rgba(0,0,0,.5);gap:14px}
+.qf h2{font-size:1.25rem;margin-bottom:2px}
+.qbar{height:6px;border-radius:3px;background:var(--alt);overflow:hidden}.qbar i{display:block;height:100%;width:25%;background:linear-gradient(90deg,var(--accent),var(--hot));transition:width .25s}
+.qlab{font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.qs{display:grid;gap:12px;border:0;padding:0;margin:0;min-width:0}.qs[hidden]{display:none}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:500;cursor:pointer}
+.opt input{width:auto;margin-top:4px}.opt span small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.opt:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.qbtns{display:flex;gap:10px;justify-content:space-between}
+.qbtns .btn{padding:12px 20px}.qbtns .btn[hidden]{display:none}
+.qf .btn.ghost{color:var(--fg);border-color:var(--line)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.82rem;color:var(--muted)}.consent input{width:auto;margin-top:3px}
+#cbk{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:49;background:var(--surface);color:var(--fg);border:1.5px solid var(--accent);border-radius:999px;padding:12px 18px;font-weight:600;font-size:.92rem;text-decoration:none;box-shadow:0 10px 26px -10px rgba(60,30,160,.5)}
+@media(max-width:480px){#cbk{padding:12px 14px;font-size:.85rem}}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+ol.guide{margin:16px 0 0;padding-left:1.3em;display:grid;gap:10px}ol.guide li{padding-left:6px}ol.guide li::marker{color:var(--accent);font-weight:700}
+.gh{margin-top:44px;font-size:1.5rem}
+@media(max-width:860px){.cols2{grid-template-columns:1fr}}
+</style>
+</head><body><div class="heroband full"><div class="wrap">
+<nav>
+  <a class="brand" href="#top"><i></i>Servicebrücke</a>
+  <div class="links">
+    <a href="#why">Vorteile</a><a href="#guide">Ratgeber</a><a href="#services">Leistungen</a><a href="#process">Ablauf</a><a href="#faq">FAQ</a>
+    <a href="index.html" lang="en" hreflang="en">English</a>
+    <a class="btn lime" href="#contact">Gespräch buchen</a>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <div>
+    <p class="eyebrow">Kundenservice-Team · Offen für neue Projekte</p>
+    <h1>Mehr Anfragen beantworten. <em>Mehr Aufträge gewinnen.</em></h1>
+    <p class="lead">Wir sind ein junges Team mit klarem Fokus: Ihre Kunden schnell beantworten, Interessenten nachfassen und Ihren Umsatz in Zahlen wachsen lassen, die Sie sehen können. Gemacht für kleine Unternehmen in Deutschland.</p>
+    <div class="cta"><a class="btn lime" href="#contact">Kostenloses Erstgespräch</a><button class="btn ghost" type="button" id="introBtn">▶ 1-Minuten-Intro ansehen</button><a class="btn ghost" href="#services">Leistungen ansehen</a></div>
+    <small>Starten Sie mit einem einzigen Projekt. Keine langfristige Bindung.</small>
+  </div>
+  <form class="qf" id="qf" data-subject="Neue Angebotsanfrage über die Website" data-ok="Vielen Dank. Wir senden Ihnen bald einen Angebotsvorschlag." data-fail="Das hat leider nicht geklappt. Bitte schreiben Sie uns an ruckservice715@gmail.com." data-copy="Das Formular ist in dieser Vorschau nicht verbunden. Ihre Anfrage wurde kopiert, bitte senden Sie sie per E-Mail an ruckservice715@gmail.com.">
+      <h2>Kostenloses Angebot anfordern</h2>
+      <div class="qbar"><i></i></div><div class="qlab"></div>
+      <fieldset class="qs" data-t="Allgemein">
+        <label>Was macht Ihr Unternehmen?<select name="industry" required><option value="">Bitte wählen</option><option>Online-Shop</option><option>Energie und Haustechnik</option><option>Telekommunikation</option><option>Medien und Verlage</option><option>Dienstleistung und Handwerk</option><option>Sonstiges</option></select></label>
+        <label>In welcher Sprache sollen wir betreuen?<select name="lang" required><option>Deutsch</option><option>Englisch</option><option>Deutsch und Englisch</option></select></label>
+      </fieldset>
+      <fieldset class="qs" data-t="Inbound / Outbound" hidden>
+        <div class="opts"><label class="opt"><input type="radio" name="type" value="Inbound" required checked><span>Inbound<small>Wir beantworten Ihre Kundenanfragen</small></span></label><label class="opt"><input type="radio" name="type" value="Outbound" required><span>Outbound<small>Wir kontaktieren Personen, die zugestimmt haben</small></span></label><label class="opt"><input type="radio" name="type" value="Beides" required><span>Beides<small>Beantworten und Nachfassen</small></span></label></div>
+        <div class="opts"><label class="opt"><input type="checkbox" name="channel" value="E-Mail"><span>E-Mail</span></label><label class="opt"><input type="checkbox" name="channel" value="Chat"><span>Chat</span></label><label class="opt"><input type="checkbox" name="channel" value="Telefon"><span>Telefon</span></label></div>
+      </fieldset>
+      <fieldset class="qs" data-t="Projekt" hidden>
+        <label>Anfragen pro Woche (ca.)<select name="volume" required><option>Unter 50</option><option>50 bis 200</option><option>200 bis 1.000</option><option>Mehr als 1.000</option></select></label>
+        <label>Wann möchten Sie starten?<select name="start" required><option>So bald wie möglich</option><option>Innerhalb eines Monats</option><option>Ich informiere mich nur</option></select></label>
+        <label>Unternehmen (optional)<input name="company" autocomplete="organization"></label>
+      </fieldset>
+      <fieldset class="qs" data-t="Kontakt" hidden>
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>E-Mail<input type="email" name="mail" required autocomplete="email"></label>
+        <label>Telefon (optional, für einen Rückruf)<input type="tel" name="phone" autocomplete="tel"></label>
+        <label>Möchten Sie uns noch etwas mitteilen? (optional)<textarea name="msg" style="min-height:70px"></textarea></label>
+        <label class="consent"><input type="checkbox" required><span>Ich stimme zu, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden (<a href="#privacy">Datenschutzerklärung</a>)</span></label>
+      </fieldset>
+      <div class="qbtns"><button type="button" class="btn ghost qb" hidden>Zurück</button><button type="button" class="btn qn">Weiter</button><button type="submit" class="btn qsub" hidden>Angebot anfordern</button></div>
+      <p class="qnote" role="status" style="font-size:.9rem;color:var(--muted)"></p>
+    </form>
+</header>
+</div></div>
+
+<div class="wrap">
+<section id="why">
+  <div class="head"><p class="eyebrow">Warum Servicebrücke</p><h2>Drei Gründe, warum kleine Teams mit uns schneller wachsen.</h2></div>
+  <div class="grid3">
+    <div class="card"><div class="ico i1">1</div><h3>Schnelle Antworten</h3><p>Anfragen werden beantwortet, solange der Kunde noch kaufbereit ist.</p></div>
+    <div class="card"><div class="ico i2">2</div><h3>Nachfassen mit System</h3><p>Jedes Angebot und jede Anfrage bekommt eine Rückfrage, damit weniger Aufträge verloren gehen.</p></div>
+    <div class="card"><div class="ico i3">3</div><h3>Zahlen statt Bauchgefühl</h3><p>Jeden Monat sehen Sie, wie viele Anfragen kamen, wie schnell wir geantwortet haben und was daraus wurde.</p></div>
+  </div>
+</section>
+</div>
+
+<div class="stats full"><div class="wrap">
+<section>
+  <div class="head"><p class="eyebrow">So arbeiten wir</p><h2>Unsere Zusagen in Zahlen.</h2></div>
+  <div class="statgrid">
+    <div class="stat"><b>&lt;60 Min.</b><span>Ziel für die erste Antwort in den vereinbarten Zeiten</span></div>
+    <div class="stat"><b>DE · EN</b><span>deutsch- und englischsprachiges Team</span></div>
+    <div class="stat"><b>1</b><span>Projekt genügt, um die Zusammenarbeit zu starten</span></div>
+    <div class="stat"><b>AVV</b><span>Auftragsverarbeitungsvertrag nach DSGVO auf Wunsch</span></div>
+    <div class="stat"><b>50</b><span>umgesetzte Projekte in Telekommunikation, Energie, Medien und mehr</span></div>
+    <div class="stat"><b>Monatlich</b><span>Bericht mit Anfragen, Antwortzeiten und Ergebnissen</span></div>
+  </div>
+  <p class="statnote">Zielwerte und Leistungen, die wir mit Ihnen schriftlich vereinbaren.</p>
+</section>
+</div></div>
+
+<div class="wrap">
+<section id="services">
+  <div class="head"><p class="eyebrow">Leistungen</p><h2>Service und Verkauf aus einem Team.</h2><p class="lead">Wir arbeiten in Ihren Tools und in Ihrem Ton. Sie wählen, was wir übernehmen.</p></div>
+  <div class="svc">
+    <div class="card"><div class="ico i1">💬</div><div><h3>Chat- und E-Mail-Support</h3><p>Antworten zu Produkt-, Liefer- und Rechnungsfragen nach Ihren Vorgaben.</p></div></div>
+    <div class="card"><div class="ico i2">🎯</div><div><h3>Anfragen nachfassen</h3><p>Wir melden uns bei Interessenten nach Angeboten und Kontaktanfragen.</p></div></div>
+    <div class="card"><div class="ico i3">📦</div><div><h3>Bestellbetreuung</h3><p>Status, Versand, Retouren und Reklamationen, damit Erstkäufer wiederkommen.</p></div></div>
+    <div class="card"><div class="ico i2">📅</div><div><h3>Terminvereinbarung</h3><p>Beratungs-, Installations- und Demo-Termine für Ihr Team vereinbaren.</p></div></div>
+    <div class="card"><div class="ico i1">🛒</div><div><h3>Warenkorb-Erinnerungen</h3><p>Persönliche Nachrichten an Kunden mit offenem Warenkorb, soweit rechtlich zulässig.</p></div></div>
+    <div class="card"><div class="ico i3">📞</div><div><h3>Outbound-Nachfassen</h3><p>Anrufe und Nachrichten an Bestandskunden oder Kontakte, die der Kontaktaufnahme zugestimmt haben, im Rahmen des deutschen Werberechts.</p></div></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="head"><p class="eyebrow">Erfahrung</p><h2>Fünfzig Projekte stehen hinter der Arbeit.</h2>
+    <p class="lead">Mohamed, der Gründer, hat an 50 Kundenprojekten in Telekommunikation, Energie, Medien und Online-Handel gearbeitet. Die meisten waren Outbound-Vertrieb und Terminvereinbarung, dazu kam Inbound-Kundenservice für einen Online-Shop. Kundennamen bleiben vertraulich. Diese Erfahrung bringen wir jetzt in kleine Unternehmen ein, und wir sind offen für neue Projekte.</p></div>
+  <div class="grid3" style="margin-bottom:48px">
+    <div class="card"><div class="ico i1">☀️</div><h3>Energie und Haustechnik</h3><p>Installationstermine für Wärmepumpen und Solaranlagen vereinbaren und Kunden zu günstigeren Stromtarifen begleiten.</p></div>
+    <div class="card"><div class="ico i2">📡</div><h3>Telekommunikation und Medien</h3><p>Tarife und Abonnements vorstellen und Kunden zurückgewinnen, deren Vertrag ausgelaufen ist.</p></div>
+    <div class="card"><div class="ico i3">🛍️</div><h3>Service im Online-Handel</h3><p>Inbound-Kundenservice für einen Online-Shop: Fragen beantworten, bevor sie einen Verkauf kosten.</p></div>
+  </div>
+  <div class="feature">
+    <div>
+      <p class="eyebrow">Mit einem Projekt starten</p>
+      <h2>Testen Sie uns, bevor Sie sich binden.</h2>
+      <p>Wir beginnen mit einem klar abgegrenzten Projekt. Sie sehen jede Antwort, geben Feedback und entscheiden danach, ob wir weitermachen.</p>
+      <div class="cta" style="margin-top:22px"><a class="btn lime" href="#contact">Projekt anfragen</a></div>
+    </div>
+    <ul><li>Klarer Umfang</li><li>Ihre Freigabe bei jeder Antwort</li><li>Auswertung am Ende</li></ul>
+  </div>
+</section>
+</div>
+
+<div class="stats full"><div class="wrap">
+<section id="process">
+  <div class="head"><p class="eyebrow">Ablauf</p><h2>Vier Schritte zum laufenden Service.</h2></div>
+  <div class="steps">
+    <div class="step"><span>SCHRITT 1</span><b>Erstgespräch</b><p>Wir klären Branche, Anfragevolumen und Ziele.</p></div>
+    <div class="step"><span>SCHRITT 2</span><b>Einarbeitung</b><p>Wir lernen Ihr Sortiment, Ihren Ton und Ihre Sonderregeln.</p></div>
+    <div class="step"><span>SCHRITT 3</span><b>Pilotprojekt</b><p>Wir starten klein und Sie geben Feedback.</p></div>
+    <div class="step"><span>SCHRITT 4</span><b>Regelbetrieb</b><p>Feste Ansprechpartner und regelmäßige Auswertung.</p></div>
+  </div>
+</section>
+</div></div>
+
+<div class="wrap">
+<section>
+  <div class="two">
+    <div class="head"><p class="eyebrow">Transparenz</p><h2>Sie sehen, was wir tun und was es bringt.</h2><p class="lead" style="margin-bottom:24px">Jeden Monat erhalten Sie einen Bericht. So beurteilen Sie den Nutzen unserer Arbeit selbst.</p>
+      <ul class="ticks">
+        <li><div><b>Datenschutz geregelt</b><span>Auftragsverarbeitungsvertrag (AVV) auf Wunsch, und wir arbeiten nur in Systemen, die Sie freigeben.</span></div></li>
+        <li><div><b>Feste Ansprechpartner</b><span>Sie kennen Ihr Team und wissen, wer antwortet.</span></div></li>
+      </ul></div>
+    <div class="rep" aria-label="Beispiel-Monatsbericht">
+      <div class="t"><span>Monatsbericht (Beispielstruktur)</span><span>Wert</span></div>
+      <div><span>Eingegangene Anfragen</span><b>…</b></div>
+      <div><span>Durchschnittliche Antwortzeit</span><b>…</b></div>
+      <div><span>Nachgefasste Angebote</span><b>…</b></div>
+      <div><span>Daraus entstandene Aufträge</span><b>…</b></div>
+      <div><span>Häufigste Kundenfragen</span><b>…</b></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="wrap"><section id="guide">
+  <div class="head"><p class="eyebrow">Ratgeber</p><h2>Kundenservice auslagern: Was kleine Unternehmen wissen sollten</h2>
+    <p class="lead">Kundenservice auszulagern heißt: Ein Partner beantwortet und betreut Ihre Kunden in Ihrem Namen. Richtig gemacht, spart das Zeit und schützt den Umsatz. Hier ein sachlicher Überblick.</p></div>
+  <div class="cols2">
+    <div class="card"><h3>Inbound</h3><p>Kunden melden sich bei Ihnen: Fragen, Bestellungen, Beschwerden. Ziel sind schnelle, richtige Antworten in der Sprache des Kunden.</p></div>
+    <div class="card"><h3>Outbound</h3><p>Sie nehmen Kontakt auf: Nachfassen, Termine, Rückgewinnung. In Deutschland braucht das die Einwilligung der Person oder eine bestehende Kundenbeziehung.</p></div>
+  </div>
+  <h3 class="gh">Leistungen, die Sie auslagern können</h3>
+  <ol class="guide"><li>E-Mail-Support</li><li>Live-Chat</li><li>Telefon-Support für eingehende Anrufe</li><li>Nachfassen bei Angeboten und Anfragen</li><li>Terminvereinbarung für Beratungen und Installationen</li><li>Bestell-, Versand- und Retourenbetreuung</li><li>Warenkorb- und Rückgewinnungs-Erinnerungen, soweit rechtlich zulässig</li><li>Berichte zu Anfragen und Ergebnissen</li></ol>
+  <h3 class="gh">So wählen Sie einen Anbieter</h3>
+  <ol class="guide"><li><b>Sprachkenntnisse,</b> die zu Ihren Kunden passen.</li><li><b>Erfahrung</b> in Ihrer oder einer ähnlichen Branche.</li><li><b>Klare Antwortzeit-Ziele,</b> schriftlich vereinbart.</li><li><b>Datenschutz:</b> ein Auftragsverarbeitungsvertrag (AVV), bevor Kundendaten geteilt werden.</li><li><b>Transparente Preise</b> und Vertragsbedingungen, auch zum Ausstieg.</li><li><b>Berichte,</b> die Sie ohne Datenanalysten verstehen.</li><li><b>Ein kleines Pilotprojekt</b> vor jeder langen Bindung.</li><li><b>Ein fester Ansprechpartner,</b> der Ihr Geschäft kennt.</li></ol>
+</section></div>
+
+<div class="stats full"><div class="wrap">
+<section id="faq">
+  <div class="head"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2></div>
+  <div style="margin-top:28px">
+    <details><summary>Ist Outbound-Kontakt in Deutschland erlaubt?</summary><p>In der Regel brauchen Werbeanrufe bei Verbrauchern eine vorherige ausdrückliche Einwilligung, bei Geschäftskontakten mindestens eine mutmaßliche Einwilligung. Wir arbeiten nur mit Kontakten, die zugestimmt haben, und mit Bestandskunden. Lassen Sie Ihren Fall von einer Rechtsberatung prüfen.</p></details>
+    <details><summary>Für wen ist das gedacht?</summary><p>Für kleine und mittlere Unternehmen mit regelmäßigen Kundenanfragen, zum Beispiel Online-Shops, Handwerksbetriebe, Praxen und Dienstleister.</p></details>
+    <details><summary>Sind Sie ein junges Unternehmen?</summary><p>Ja, wir sind ein Start-up mit einem erfahrenen Gründer, der an 50 Kundenprojekten gearbeitet hat. Sie arbeiten direkt mit uns, wir reagieren schnell, und wir beginnen mit einem Projekt, damit Ihr Risiko klein bleibt.</p></details>
+    <details><summary>Welche Kanäle übernehmen Sie?</summary><p>Zum Start E-Mail und Chat. Weitere Kanäle wie Telefon besprechen wir im Erstgespräch.</p></details>
+    <details><summary>Was kostet das?</summary><p>Wir bieten flexible Verträge zu wettbewerbsfähigen Preisen. Der genaue Preis hängt von Umfang und Kanälen ab, und nach dem Erstgespräch erhalten Sie ein schriftliches Angebot.</p></details>
+    <details><summary>Behalten wir die Kontrolle über Antworten und Ton?</summary><p>Ja. Sie legen die Leitlinien fest, und im Pilotprojekt sehen Sie jede Antwort.</p></details>
+  </div>
+</section>
+</div></div>
+
+<div class="wrap">
+<section id="contact">
+  <div class="two">
+    <div class="head"><p class="eyebrow">Kontakt</p><h2>Sprechen wir über Ihre Anfragen.</h2><p class="lead">Beschreiben Sie kurz Ihr Unternehmen. Wir schlagen Ihnen einen Termin für das Erstgespräch vor.</p>
+      <p style="margin-top:18px">E-Mail: <b id="mail">ruckservice715@gmail.com</b></p></div>
+    <form id="f">
+      <div class="row2"><label>Name<input name="name" required autocomplete="name"></label><label>Unternehmen<input name="firma" autocomplete="organization"></label></div>
+      <label>E-Mail<input type="email" name="mail" required autocomplete="email"></label>
+      <label>Anfragen pro Woche (ca.)<select name="vol"><option>Unter 50</option><option>50 bis 200</option><option>200 bis 1.000</option><option>Mehr als 1.000</option></select></label>
+      <label>Telefon (optional, für einen Rückruf)<input name="phone" type="tel" autocomplete="tel"></label>
+      <label>Ihre Nachricht<textarea name="msg"></textarea></label>
+      <button class="btn" type="submit">Anfrage senden</button>
+      <p id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+<section id="legal" style="padding-block:40px">
+  <h2 style="font-size:1.6rem">Impressum</h2>
+  <div class="lead" style="margin-top:14px;font-size:1rem">
+    <p>Angaben gemäß § 5 DDG</p>
+    <p style="margin-top:10px"><b>Mohamed Badawy Osman Mohamed</b><br>Building 50, 10th District<br>Nasr City, Kairo, Ägypten</p>
+    <p style="margin-top:10px">E-Mail: ruckservice715@gmail.com</p>
+  </div>
+</section>
+
+<section id="privacy" style="padding-block:40px">
+  <h2 style="font-size:1.6rem">Datenschutzerklärung</h2>
+  <div class="lead" style="margin-top:14px;font-size:1rem">
+    <p><b>1. Verantwortlicher.</b> Mohamed Badawy Osman Mohamed, Building 50, 10th District, Nasr City, Kairo, Ägypten, ruckservice715@gmail.com.</p>
+    <p style="margin-top:10px"><b>2. Hosting.</b> Diese Website wird von einem Anbieter für statisches Hosting ausgeliefert. Der Anbieter kann technische Daten wie IP-Adresse und Zugriffszeit in Server-Logs verarbeiten, damit die Seite ausgeliefert und abgesichert werden kann. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, funktionierenden Website). Die Seite lädt keine Schriftarten, Skripte oder sonstigen Inhalte von Servern Dritter.</p>
+    <p style="margin-top:10px"><b>3. Kontaktformular und E-Mail.</b> Wenn Sie uns eine Anfrage senden, verarbeiten wir Ihre Angaben (Name, Unternehmen, E-Mail, Nachricht), um Ihre Anfrage zu beantworten und für Rückfragen. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO bei vorvertraglichen Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO. Formular- und Chat-Nachrichten werden über den Dienst FormSubmit (formsubmit.co) an unser Postfach weitergeleitet. Wir löschen die Daten, sobald Ihre Anfrage erledigt ist, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+    <p style="margin-top:10px"><b>3a. Website-Chat.</b> Der Chat auf dieser Seite ist ein automatisierter Assistent. Wenn Sie Name, E-Mail und Nachricht hinterlassen, nutzen wir diese nur, um Ihnen zu antworten, auf derselben Rechtsgrundlage wie beim Kontaktformular. Chat-Nachrichten werden über denselben Dienst weitergeleitet wie das Kontaktformular (siehe Abschnitt 3).</p>
+    <p style="margin-top:10px"><b>4. Cookies und Analyse.</b> Diese Website verwendet keine Cookies, keine Analyse- und keine Tracking-Tools. Der Chat speichert einen kleinen Marker im Session Storage Ihres Browsers, damit er sich nach dem Schließen nicht erneut öffnet. Er enthält keine personenbezogenen Daten und verschwindet, wenn Sie den Tab schließen.</p>
+    <p style="margin-top:10px"><b>5. Datenübermittlung.</b> Wir haben unseren Sitz in Ägypten, daher werden die Daten, die Sie uns senden, dort verarbeitet. Ägypten liegt außerhalb der EU. Die Übermittlung erfolgt, weil Sie uns kontaktieren und eine Antwort oder einen möglichen Vertrag wünschen (Art. 49 Abs. 1 lit. b DSGVO).</p>
+    <p style="margin-top:10px"><b>6. Ihre Rechte.</b> Sie haben nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine erteilte Einwilligung können Sie jederzeit widerrufen. Zur Ausübung Ihrer Rechte kontaktieren Sie uns über die oben genannten Angaben.</p>
+    <p style="margin-top:10px"><b>7. Beschwerderecht.</b> Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für Ihren Wohnort zuständigen.</p>
+  </div>
+</section>
+
+
+<footer><span>© <span id="y"></span> Servicebrücke</span><span><a href="#legal">Impressum</a><a href="#privacy">Datenschutz</a></span></footer>
+</div>
+<script>
+// Leads are forwarded to this inbox by FormSubmit. Change the address here if you switch to a company email.
+// The first submission after going live sends an activation email to that address: confirm it once.
+var FORM_ENDPOINT="https://formsubmit.co/ajax/ruckservice715@gmail.com";
+document.getElementById("y").textContent=new Date().getFullYear();
+document.getElementById("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var d=new FormData(e.target),n=document.getElementById("note"),m=document.getElementById("mail").textContent;
+  var text="Name: "+d.get("name")+"\nUnternehmen: "+d.get("firma")+"\nE-Mail: "+d.get("mail")+"\nTelefon: "+d.get("phone")+"\nAnfragen/Woche: "+d.get("vol")+"\n\n"+d.get("msg");
+  var fail="Das hat leider nicht geklappt. Bitte schreiben Sie uns per E-Mail.";
+  if(FORM_ENDPOINT){
+    d.append("_subject","Neue Anfrage über das Website-Formular");d.append("source","website form (de)");
+    fetch(FORM_ENDPOINT,{method:"POST",body:d,headers:{Accept:"application/json"}})
+      .then(function(r){n.textContent=r.ok?"Danke, wir melden uns bald.":fail}).catch(function(){n.textContent=fail});
+    return;
+  }
+  var done=function(ok){n.textContent="Das Formular ist in dieser Vorschau noch nicht verbunden. "+(ok?"Ihre Anfrage wurde kopiert, bitte senden Sie sie per E-Mail an ":"Bitte schreiben Sie uns per E-Mail an ")+m+"."};
+  try{navigator.clipboard.writeText(text).then(function(){done(true)},function(){done(false)})}catch(x){done(false)}
+});
+</script><a id="cbk" href="#contact">📞 Rückruf anfordern</a>
+<style>
+#cbBtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:50;width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);font-size:1.6rem;cursor:pointer;box-shadow:0 10px 28px -8px rgba(60,30,160,.6)}
+#cbTeaser{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 70px);z-index:50;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:.92rem;box-shadow:0 12px 30px -12px rgba(20,18,58,.4);cursor:pointer;max-width:calc(100vw - 32px)}
+#cbTeaser[hidden]{display:none}
+#cb{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 70px);z-index:50;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 120px));background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px -20px rgba(20,18,58,.5)}
+#cb[hidden]{display:none}
+#cbHead{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#cbHead b{font-family:"Avenir Next","Segoe UI",system-ui;font-size:1.05rem;display:block}
+#cbHead small{opacity:.8;font-size:.76rem}
+#cbX{background:none;border:0;color:#fff;font-size:1.3rem;cursor:pointer}
+#cbLog{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;font-size:.93rem;line-height:1.45}
+.cm{max-width:86%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm.b{background:var(--alt);border-bottom-left-radius:4px;align-self:flex-start}
+.cm.u{background:var(--accent);color:var(--accent-fg);border-bottom-right-radius:4px;align-self:flex-end}
+#cbChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#cbChips button{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+#cbForm{display:flex;gap:8px;padding:10px 12px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--surface)}
+#cbForm input{flex:1;padding:10px 12px}
+#cbForm button{padding:10px 16px;border-radius:10px}
+</style><div id="cbTeaser" hidden>👋 Fragen? Fragen Sie unseren Assistenten.</div>
+<button id="cbBtn" aria-label="Chat öffnen" aria-expanded="false">💬</button>
+<div id="cb" role="dialog" aria-label="Servicebrücke-Assistent" hidden>
+  <div id="cbHead"><div><b>Servicebrücke-Assistent</b><small>Automatischer Assistent · ein Teammitglied meldet sich</small></div><button id="cbX" aria-label="Chat schließen">×</button></div>
+  <div id="cbLog" aria-live="polite"></div>
+  <div id="cbChips"></div>
+  <form id="cbForm"><input id="cbIn" placeholder="Ihre Frage eingeben…" autocomplete="off" aria-label="Ihre Nachricht"><button class="btn" type="submit">Senden</button></form>
+</div>
+<script>
+(function(){
+  var T={"lang": "de", "otherLang": "en", "otherHref": "index.html", "greet": "Hallo, ich bin der virtuelle Assistent von Servicebrücke. Ich bin ein automatisierter Assistent, kein Mensch. Ich beantworte häufige Fragen, und ein Teammitglied antwortet Ihnen persönlich, sobald Sie Ihre Daten hinterlassen.", "langq": "In welcher Sprache möchten Sie weitermachen?", "cont": "Gern, wir machen auf Deutsch weiter. Was möchten Sie wissen?", "main": [["Leistungen", "Welche Leistungen bieten Sie an?"], ["Mit einem Projekt starten", "Wie funktioniert das Pilotprojekt?"], ["Preise", "Was kostet das?"], ["Datenschutz", "Ist das DSGVO-konform?"], ["Intro ansehen", "__intro"], ["Mit einem Menschen sprechen", "Ich möchte mit einer Person sprechen"]], "kb": [["leistung|angebot|was machen|was bieten|hilfe|service", "Wir übernehmen Chat- und E-Mail-Support, Nachfassen bei Interessenten, Bestellbetreuung und Warenkorb-Erinnerungen. Sie wählen, was wir übernehmen, und wir arbeiten in Ihren Tools und Ihrem Ton."], ["erfahrung|referenz|kunden|wie viele", "Mohamed, der Gründer, hat an 50 Kundenprojekten in Telekommunikation, Energie, Medien und Online-Handel gearbeitet, meist Outbound-Vertrieb und Terminvereinbarung, dazu Inbound-Service für einen Online-Shop. Kundennamen bleiben vertraulich."], ["pilot|projekt|start|testen|test|bindung|vertrag|laufzeit", "Wir beginnen mit einem klar abgegrenzten Projekt. Sie sehen jede Antwort, geben Feedback und entscheiden danach, ob wir weitermachen. Keine langfristige Bindung."], ["preis|kosten|kostet|gebühr|honorar|vertrag", "Wir bieten flexible Verträge zu wettbewerbsfähigen Preisen. Der genaue Preis hängt von Umfang und Kanälen ab, und nach einem kostenlosen Erstgespräch erhalten Sie ein schriftliches Angebot. Sie können mit einem Projekt und ohne langfristige Bindung starten."], ["datenschutz|dsgvo|avv|sicher|daten", "Auf Wunsch schließen wir einen Auftragsverarbeitungsvertrag (AVV) nach DSGVO ab, und wir arbeiten nur in Systemen, die Sie freigeben."], ["sprache|deutsch|englisch", "Unser Team spricht Deutsch und Englisch, sodass wir Ihre Kunden in beiden Sprachen betreuen können. Diese Website und der Chat sind auf Deutsch und Englisch verfügbar."], ["wer|für wen|branche|unternehmen|klein", "Wir arbeiten mit kleinen und mittleren Unternehmen, die regelmäßig Kundenanfragen erhalten, zum Beispiel Online-Shops, Handwerksbetriebe, Praxen und Dienstleister."], ["outbound|termin|kaltakquise|verkaufsanruf", "Ja, wir übernehmen Outbound-Nachfassen und Terminvereinbarung, für Bestandskunden oder Kontakte, die der Kontaktaufnahme zugestimmt haben, im Rahmen des deutschen Werberechts."], ["kanal|kanäle|telefon|anruf|mail|chat", "Wir starten mit E-Mail und Chat. Weitere Kanäle wie Telefon besprechen wir im Erstgespräch."]], "human": "person|mensch|jemand|mitarbeiter|berater|kontakt|sprechen|team|rückruf|erreichen", "switchRe": "^(english|englisch|auf englisch)$", "consent": "Gern verbinde ich Sie mit dem Team. Wenn Sie Ihre Daten angeben, stimmen Sie zu, dass wir sie nutzen, um Ihnen zu antworten (siehe Datenschutzerklärung am Ende der Seite).", "askName": "Wie heißen Sie?", "phName": "Ihr Name", "phMail": "sie@firma.de", "phMsg": "Ihre Nachricht", "badMail": "Das sieht nicht nach einer gültigen E-Mail-Adresse aus. Können Sie sie prüfen?", "askMsg": "Und wobei können wir Ihnen helfen? Eine kurze Nachricht genügt.", "offer": "Wenn Sie möchten, gebe ich Sie an das Team weiter. Schreiben Sie einfach „mit einer Person sprechen\".", "nope": "Das kann ich nicht zuverlässig beantworten. Ich gebe Sie lieber an das Team weiter, damit Sie eine richtige Antwort bekommen.", "leave": "Meine Daten hinterlassen", "leaveQ": "Ich möchte mit einer Person sprechen", "subject": "Neue Anfrage über den Website-Chat","askMail":function(n){return "Danke, "+n+". Wie lautet Ihre E-Mail-Adresse?"},"already":function(m){return "Ihre Daten sind beim Team. Sie können uns auch per E-Mail an "+m+" schreiben."},"thanks":function(n){return "Vielen Dank, "+n+". Ein Teammitglied antwortet Ihnen persönlich per E-Mail."},"fail":function(m){return "Das hat leider nicht geklappt. Bitte schreiben Sie uns per E-Mail an "+m+"."},"notConn":function(m){return "Der Chat ist in dieser Vorschau nicht mit einem Postfach verbunden, daher wurden Ihre Daten nicht gesendet. Bitte schreiben Sie uns per E-Mail an "+m+"."}};
+  var $=function(i){return document.getElementById(i)},log=$("cbLog"),chips=$("cbChips"),inp=$("cbIn"),panel=$("cb"),btn=$("cbBtn"),tz=$("cbTeaser");
+  var step=null,lead={},turns=0,started=false,seen=false,forceOpen=false;
+  var KB=T.kb.map(function(x){return{k:new RegExp(x[0],"i"),a:x[1]}}),HUMAN=new RegExp(T.human,"i"),SW=new RegExp(T.switchRe,"i");
+  var MAIN=T.main;
+  function ss(k,v){try{if(v===null)sessionStorage.removeItem(k);else if(v===undefined)return sessionStorage.getItem(k);else sessionStorage.setItem(k,v)}catch(x){}return null}
+  seen=ss("cbSeen")==="1";
+  function add(t,c){var d=document.createElement("div");d.className="cm "+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function setChips(list){chips.textContent="";list.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[0];b.onclick=function(){if(x[1]==="__intro"){close();window.startIntro&&window.startIntro(btn)}else x[1].indexOf("__lang:")===0?pickLang(x[0],x[1].slice(7)):ask(x[1])};chips.appendChild(b)})}
+  function open(){tz.hidden=true;panel.hidden=false;btn.setAttribute("aria-expanded","true");
+    if(!started){started=true;add(T.greet,"b");
+      if(ss("cbLang")==="1"){ss("cbLang",null);setChips(MAIN)}
+      else{add(T.langq,"b");setChips([["English","__lang:en"],["Deutsch","__lang:de"]])}}
+    inp.focus()}
+  function close(){ss("cbSeen","1");panel.hidden=true;btn.setAttribute("aria-expanded","false")}
+  function pickLang(label,l){add(label,"u");
+    if(l===T.lang){add(T.cont,"b");setChips(MAIN)}
+    else{ss("cbOpen","1");ss("cbLang","1");ss("cbSeen","1");location.href=T.otherHref}}
+  btn.onclick=function(){panel.hidden?open():close()};$("cbX").onclick=close;tz.onclick=open;
+  function startLead(){step="name";chips.textContent="";add(T.consent+"\n\n"+T.askName,"b");inp.placeholder=T.phName}
+  function reply(t){
+    if(step==="name"){lead.name=t;step="mail";add(T.askMail(t),"b");inp.placeholder=T.phMail;return}
+    if(step==="mail"){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t)){add(T.badMail,"b");return}
+      lead.mail=t;step="msg";add(T.askMsg,"b");inp.placeholder=T.phMsg;return}
+    if(step==="msg"){lead.msg=t;step="done";inp.placeholder="";send();return}
+    if(step==="done"){add(T.already($("mail").textContent),"b");return}
+    if(SW.test(t.trim())){pickLang(t,T.otherLang);return}
+    turns++;
+    if(HUMAN.test(t)){startLead();return}
+    for(var i=0;i<KB.length;i++){if(KB[i].k.test(t)){add(KB[i].a,"b");setChips(MAIN);if(turns>=3)add(T.offer,"b");return}}
+    add(T.nope,"b");setChips([[T.leave,T.leaveQ]])
+  }
+  function send(){
+    var m=$("mail").textContent,d=new FormData();d.append("name",lead.name);d.append("mail",lead.mail);d.append("msg",lead.msg);d.append("source","website chat ("+T.lang+")");d.append("_subject",T.subject);
+    if(typeof FORM_ENDPOINT!=="undefined"&&FORM_ENDPOINT){
+      fetch(FORM_ENDPOINT,{method:"POST",body:d,headers:{Accept:"application/json"}}).then(function(r){add(r.ok?T.thanks(lead.name):T.fail(m),"b")}).catch(function(){add(T.fail(m),"b")});
+    }else add(T.notConn(m),"b")
+  }
+  $("cbForm").addEventListener("submit",function(e){e.preventDefault();var t=inp.value.trim();if(!t)return;inp.value="";add(t,"u");setTimeout(function(){reply(t)},350)});
+  function ask(q){add(q,"u");setTimeout(function(){reply(q)},350)}
+  if(ss("cbOpen")==="1"){ss("cbOpen",null);open()}
+  else if(!seen)setTimeout(function(){if(!panel.hidden)return;if(window.innerWidth>700)open();else tz.hidden=false},1500);
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById("qf");if(!f)return;
+  var steps=[].slice.call(f.querySelectorAll(".qs")),bar=f.querySelector(".qbar i"),lab=f.querySelector(".qlab"),bk=f.querySelector(".qb"),nx=f.querySelector(".qn"),sb=f.querySelector(".qsub"),note=f.querySelector(".qnote"),i=0;
+  function show(n){i=n;steps.forEach(function(s,k){s.hidden=k!==n});bar.style.width=((n+1)/steps.length*100)+"%";lab.textContent=(n+1)+" / "+steps.length+" · "+steps[n].getAttribute("data-t");bk.hidden=n===0;nx.hidden=n===steps.length-1;sb.hidden=n!==steps.length-1}
+  function valid(){var els=[].slice.call(steps[i].querySelectorAll("input,select,textarea"));for(var k=0;k<els.length;k++){if(!els[k].checkValidity()){els[k].reportValidity();return false}}return true}
+  bk.onclick=function(){show(i-1)};nx.onclick=function(){if(valid())show(i+1)};
+  f.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName!=="TEXTAREA"&&i<steps.length-1){e.preventDefault();nx.click()}});
+  f.addEventListener("submit",function(e){
+    e.preventDefault();if(!valid())return;
+    var d=new FormData(f),ch=d.getAll("channel").join(", ");
+    var rows=[["industry"],["lang"],["type"],["channel"],["volume"],["start"],["company"],["name"],["mail"],["phone"],["msg"]].map(function(r){return r[0]+": "+(r[0]==="channel"?ch:d.get(r[0])||"")}).join("\n");
+    if(typeof FORM_ENDPOINT!=="undefined"&&FORM_ENDPOINT){
+      var x=new FormData();rows.split("\n").forEach(function(l){var p=l.indexOf(": ");x.append(l.slice(0,p),l.slice(p+2))});x.append("_subject",f.getAttribute("data-subject"));x.append("source","quote form");
+      fetch(FORM_ENDPOINT,{method:"POST",body:x,headers:{Accept:"application/json"}}).then(function(r){note.textContent=r.ok?f.getAttribute("data-ok"):f.getAttribute("data-fail")}).catch(function(){note.textContent=f.getAttribute("data-fail")});
+    }else{try{navigator.clipboard.writeText(rows).then(function(){note.textContent=f.getAttribute("data-copy")},function(){note.textContent=f.getAttribute("data-fail")})}catch(x){note.textContent=f.getAttribute("data-fail")}}
+  });
+  show(0);
+})();
+</script>
+<style>
+#pr{position:fixed;inset:0;z-index:100;background:radial-gradient(900px 600px at 80% 0%,var(--hero3),transparent 60%),linear-gradient(160deg,var(--hero1),var(--hero2));color:#F4F2FF;display:flex;flex-direction:column;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#pr[hidden]{display:none}
+.prtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.82rem;color:#CFC8FF}
+.prtop button{background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.prmain{flex:1;display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,5vw,56px);align-items:center;max-width:980px;width:100%;margin:0 auto;min-height:0;overflow-y:auto}
+.prav{width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--lime),#7BE3B5);display:flex;align-items:center;justify-content:center;gap:6px;margin:auto;box-shadow:0 0 0 12px rgba(255,255,255,.08)}
+.prav i{width:8px;height:24px;border-radius:6px;background:#14123A;display:block;transition:height .15s}
+.prav.talk i{animation:prw .7s ease-in-out infinite}
+.prav.talk i:nth-child(2){animation-delay:.12s}.prav.talk i:nth-child(3){animation-delay:.24s}.prav.talk i:nth-child(4){animation-delay:.36s}.prav.talk i:nth-child(5){animation-delay:.48s}
+@keyframes prw{0%,100%{height:14px}50%{height:58px}}
+@media (prefers-reduced-motion:reduce){.prav.talk i{animation:none;height:34px}}
+.prk{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:600}
+#prH{font-size:clamp(1.8rem,5vw,3.2rem);margin:10px 0 18px;line-height:1.08}
+#prB{font-size:clamp(1.05rem,2.4vw,1.45rem);line-height:1.55;color:#E8E4FF;min-height:7.5em}
+.prdots{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.prdots i{width:34px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);display:block}
+.prdots i.on{background:var(--lime)}
+.prctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.prctl button{font:inherit;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;padding:10px 18px;border-radius:12px;cursor:pointer;font-weight:500}
+.prctl button.pri{background:var(--lime);color:#14123A;border-color:var(--lime);font-weight:600}
+.prctl button[hidden]{display:none}
+@media(max-width:700px){.prmain{grid-template-columns:1fr;gap:16px;align-content:center}.prav{width:96px;height:96px}.prav i{width:6px}#prB{min-height:9em}}
+</style>
+<div id="pr" role="dialog" aria-modal="true" aria-labelledby="prH" hidden>
+  <div class="prtop"><span id="prLabel"></span><button id="prX" type="button">×</button></div>
+  <div class="prmain">
+    <div class="prav" id="prAv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div><p class="prk" id="prK"></p><h2 id="prH"></h2><p id="prB" aria-live="polite"></p></div>
+  </div>
+  <div class="prdots" id="prD"></div>
+  <div class="prctl" id="prC">
+    <button type="button" id="prPrev"></button><button type="button" id="prPlay"></button><button type="button" id="prNext" class="pri"></button><button type="button" id="prVoice"></button>
+    <button type="button" id="prCta1" class="pri" hidden></button><button type="button" id="prCta2" hidden></button>
+  </div>
+</div>
+<script>
+(function(){
+  var P={"lang": "de", "vlang": "de-DE", "close": "Schließen", "label": "Virtueller Präsentator · automatisch, vorgeschriebener Text", "prev": "Zurück", "next": "Weiter", "play": "Abspielen", "pause": "Pause", "voiceOn": "🔊 Ton an", "voiceOff": "🔇 Ton aus", "cta1": "Kostenloses Erstgespräch buchen", "cta2": "Assistenten fragen", "slides": [["Willkommen bei Servicebrücke", "Hallo, ich bin der virtuelle Präsentator. Servicebrücke ist ein Start-up, und wir arbeiten auch so: schnell, direkt und mit dem Willen, uns zu beweisen. In einer Minute zeige ich Ihnen, warum das für Ihr Unternehmen eine gute Nachricht ist."], ["Das Problem", "Ein Kunde schreibt mit einer Frage. Kommt die Antwort zu spät, kauft er oft woanders. In einem kleinen Team hat niemand Zeit, jede Nachricht zu beantworten, jedem Angebot hinterherzugehen und nebenbei das Geschäft zu führen."], ["Was wir tun", "Wir übernehmen Ihre Kundengespräche: Chat- und E-Mail-Support, Nachfassen bei Interessenten, Bestellfragen, Terminvereinbarung und, mit Einwilligung, Outbound-Anrufe. Wir arbeiten in Ihren Tools und in Ihrem Ton."], ["Unser Team", "Hinter jeder Antwort steht ein Team aus deutsch- und englischsprachigen Mitarbeitenden, damit Ihre Kunden in ihrer eigenen Sprache betreut werden. Unser Gründer Mohamed hat an 50 Kundenprojekten in Telekommunikation, Energie, Medien und Online-Handel gearbeitet. Kundennamen sind vertraulich, aber wir sprechen gern über die Erfahrung."], ["Verträge und Preis", "Wir bieten flexible Verträge zu wettbewerbsfähigen Preisen. Sie starten mit einem klar abgegrenzten Projekt ohne langfristige Bindung, sehen jede Antwort und machen nur weiter, wenn Sie den Nutzen sehen. Nach einem kostenlosen Erstgespräch erhalten Sie ein klares schriftliches Angebot."], ["Was Sie erwarten können", "Jeden Monat erhalten Sie einen Bericht: wie viele Anfragen kamen, wie schnell wir geantwortet haben, wie viele Angebote wir nachgefasst haben und welche Aufträge daraus entstanden sind. Der Datenschutz ist auf Wunsch mit einem Auftragsverarbeitungsvertrag geregelt."], ["Warum mit uns arbeiten", "Ein Start-up bedeutet direkter Kontakt, schnelle Entscheidungen und ein Team, das sich jeden Kunden verdienen muss. Schnellere Antworten und konsequentes Nachfassen bringen Aufträge, für die Sie schon Geld ausgeben. Wenn das nützlich klingt, sprechen wir darüber."]]},S=P.slides,$=function(i){return document.getElementById(i)},i=0,tm=null,ty=null,voice=!!window.speechSynthesis,paused=false,opener=null,token=0;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("prX").setAttribute("aria-label",P.close);$("prLabel").textContent=P.label;
+  $("prPrev").textContent=P.prev;$("prNext").textContent=P.next;$("prCta1").textContent=P.cta1;$("prCta2").textContent=P.cta2;
+  var D=$("prD");S.forEach(function(){D.appendChild(document.createElement("i"))});
+  function stopAll(){clearTimeout(tm);clearInterval(ty);try{speechSynthesis.cancel()}catch(x){}$("prAv").classList.remove("talk")}
+  function labels(){$("prPlay").textContent=paused?P.play:P.pause;$("prVoice").textContent=voice?P.voiceOn:P.voiceOff;$("prVoice").hidden=!window.speechSynthesis}
+  function pickVoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(P.lang)===0});return v[0]||null}catch(x){return null}}
+  function show(n){
+    stopAll();i=Math.max(0,Math.min(S.length-1,n));var s=S[i],my=++token,last=i===S.length-1;
+    $("prK").textContent=(i+1)+" / "+S.length;$("prH").textContent=s[0];$("prB").textContent="";
+    [].forEach.call(D.children,function(d,k){d.className=k<=i?"on":""});
+    $("prPrev").disabled=i===0;$("prNext").hidden=last;$("prCta1").hidden=!last;$("prCta2").hidden=!last;labels();
+    var txt=s[1],done=0,need=1,typed=false,spoken=true;
+    function finish(){if(my!==token||paused)return;if(typed&&spoken){$("prAv").classList.remove("talk");if(!last)tm=setTimeout(function(){if(my===token&&!paused)show(i+1)},voice&&window.speechSynthesis?900:3200)}}
+    if(reduce){$("prB").textContent=txt;typed=true}
+    else{var k=0;ty=setInterval(function(){k+=2;$("prB").textContent=txt.slice(0,k);if(k>=txt.length){clearInterval(ty);typed=true;finish()}},26)}
+    if(voice&&window.speechSynthesis&&!paused){
+      spoken=false;var u=new SpeechSynthesisUtterance(txt);u.lang=P.vlang;var v=pickVoice();if(v)u.voice=v;u.rate=1;
+      u.onstart=function(){if(my===token)$("prAv").classList.add("talk")};
+      u.onend=function(){if(my===token){spoken=true;finish()}};u.onerror=function(){if(my===token){spoken=true;finish()}};
+      try{speechSynthesis.speak(u)}catch(x){spoken=true}
+      // safety net if the browser never fires onend
+      setTimeout(function(){if(my===token&&!spoken){spoken=true;finish()}},txt.length*95+4000);
+    }else if(!paused){$("prAv").classList.add("talk");setTimeout(function(){if(my===token)$("prAv").classList.remove("talk")},txt.length*26/2+200)}
+    if(reduce)finish();
+  }
+  function open(from){opener=from||document.activeElement;paused=false;$("pr").hidden=false;document.body.style.overflow="hidden";try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(x){}show(0);$("prNext").focus()}
+  function close(){stopAll();token++;$("pr").hidden=true;document.body.style.overflow="";try{opener&&opener.focus()}catch(x){}}
+  window.startIntro=open;
+  $("prX").onclick=close;
+  $("prPrev").onclick=function(){show(i-1)};$("prNext").onclick=function(){show(i+1)};
+  $("prPlay").onclick=function(){paused=!paused;if(paused){stopAll();token++;labels()}else show(i)};
+  $("prVoice").onclick=function(){voice=!voice;if(!voice)try{speechSynthesis.cancel()}catch(x){}labels();if(!paused)show(i)};
+  $("prCta1").onclick=function(){close();location.hash="#contact";var c=document.getElementById("contact");if(c)c.scrollIntoView({behavior:"smooth"})};
+  $("prCta2").onclick=function(){close();var b=$("cbBtn");if(b&&$("cb").hidden)b.click()};
+  document.addEventListener("keydown",function(e){if($("pr").hidden)return;if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&i<S.length-1)show(i+1);else if(e.key==="ArrowLeft"&&i>0)show(i-1)});
+  var ib=$("introBtn");if(ib)ib.onclick=function(){open(ib)};
+})();
+</script>
+
+</body></html>
